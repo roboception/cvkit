@@ -201,10 +201,12 @@ ${RC_COPYRIGHT_EXTRA}License: ${RC_PACKAGE_LICENSE}
 
 # Debian expects the copyright file in /usr/share/doc/<package>, also if the
 # install prefix of the package is e.g. /opt/ros/<distro> or /opt/<package>.
+# The default prefix /usr/local must be included, since CPack packages into
+# /usr if the project is configured without prefix, as done by most CI jobs.
 # Other install prefixes are used for builds that are not packaged, e.g. a
 # local build without root permissions or the source package of
 # rc_sgm_producer, and get it relative to the prefix.
-if ("${CMAKE_INSTALL_PREFIX}" MATCHES "^/usr/?$" OR "${CMAKE_INSTALL_PREFIX}" MATCHES "^/opt/")
+if ("${CMAKE_INSTALL_PREFIX}" MATCHES "^/usr(/local)?/?$" OR "${CMAKE_INSTALL_PREFIX}" MATCHES "^/opt/")
     set(RC_DOC_INSTALL_DIR "/usr/share/doc/${CPACK_PACKAGE_NAME}")
 else ()
     set(RC_DOC_INSTALL_DIR "share/doc/${CPACK_PACKAGE_NAME}")
