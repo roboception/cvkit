@@ -1,3 +1,10 @@
+Version 2.6.73 (2026-11-18)
+---------------------------
+
+- Fixed missing SBOM fragment in the debian package
+- Fixed compiling tensor test and conversion warnings with MSVC
+- Fixed Cocoa window double release on close under macOS
+
 Version 2.6.72 (2026-10-27)
 ---------------------------
 
