@@ -185,7 +185,7 @@ bool GDALImageIO::handlesFile(const char *name, bool reading) const
                             s.rfind(".TIF") == s.size()-4))
   {
     GDALDriverH gd=GDALGetDriverByName("GTiff");
-    char **meta=GDALGetMetadata(gd, 0);
+    CSLConstList meta=GDALGetMetadata(gd, 0);
 
     if (CSLFetchBoolean(meta, GDAL_DCAP_CREATE, false))
     {
@@ -222,7 +222,7 @@ void GDALImageIO::loadProperties(gutil::Properties &prop, const char *name) cons
 
   if (gd != 0)
   {
-    char **meta=GDALGetMetadata(gd, "");
+    CSLConstList meta=GDALGetMetadata(gd, "");
 
     if (meta != 0)
     {
